@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Meme Generator</h1>
+
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <form action="/generate" method="post" enctype="multipart/form-data">
+      <label for="image">1. Odaberi sliku</label>
+      <input type="file" id="image" name="image" accept="image/*" required>
+
+      <label for="top_text">2. Zgornje besedilo</label>
+      <input type="text" id="top_text" name="top_text" maxlength="200"
+            value="{{ top }}">
+
+      <label for="bottom_text">3. Spodnje besedilo</label>
+      <input type="text" id="bottom_text" name="bottom_text" maxlength="200"
+              value="{{ bottom }}">
+
+      <button type="submit">Generiši meme</button>
+    </form>
+
+    {% if meme %}
+    <section class="result">
+      <h2>Tvoj meme</h2>
+      <img src="data:image/png;base64,{{ meme }}" alt="Generirani meme">
+      <a class="download" href="data:image/png;base64,{{ meme }}" download="meme.png">Download</a>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

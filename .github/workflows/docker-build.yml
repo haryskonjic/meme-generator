@@ -1,0 +1,25 @@
+name: Docker build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout koda
+        uses: actions/checkout@v4
+
+      - name: Docker build
+        run: docker build -t meme-generator .
+
+      - name: Pokreni kontejner i provjeri da odgovara
+        run: |
+          docker run -d -p 5000:5000 --name test-meme meme-generator
+          for i in $(seq 1 15); do
+            curl -fs http://localhost:5000/health && exit 0
+            sleep 1
+          done
+          docker logs test-meme
+          exit 1
